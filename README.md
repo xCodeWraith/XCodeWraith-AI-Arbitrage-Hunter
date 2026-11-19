@@ -1,63 +1,108 @@
-# 🌏 XCodeWraith: AI Arbitrage Hunter
-> **Yapay Zeka Destekli Gerçek Zamanlı Kripto Arbitraj Analiz Sistemi**
+# 🌏 AI Arbitrage Hunter: Cross-Exchange Crypto Spread Intelligence
 
-![n8n](https://img.shields.io/badge/Workflow-n8n-FF6B6B?style=for-the-badge&logo=n8n) ![AI](https://img.shields.io/badge/Zeka-GPT--4o-412991?style=for-the-badge&logo=openai) ![Durum](https://img.shields.io/badge/Durum-Aktif-success?style=for-the-badge)
+[![n8n](https://img.shields.io/badge/Workflow-n8n-FF6D5A?style=for-the-badge&logo=n8n)](https://n8n.io)
+[![OpenAI](https://img.shields.io/badge/Intelligence-GPT--4o-412991?style=for-the-badge&logo=openai)](https://openai.com/)
+[![Binance](https://img.shields.io/badge/Exchange-Binance-F3BA2F?style=for-the-badge&logo=binance)](https://binance.com)
+[![Upbit](https://img.shields.io/badge/Exchange-Upbit-093687?style=for-the-badge)](https://upbit.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
-Bitcoin'in Global piyasalar (Binance) ve Kore piyasaları (Upbit) arasındaki fiyat farkını izleyen kurumsal seviyede bir otomasyon sistemidir. Bu sistem sadece fiyatları takip etmekle kalmaz; işlem ücretleri ve döviz kurlarını hesaba katarak gerçek karlılığı hesaplayan bir AI Finans Analisti gibi çalışır.
-
----
-
-## ✨ Öne Çıkan Özellikler
-
-*   **⚡ Çift Borsa İzleme**: **Binance (Global)** ve **Upbit (Kore)** borsalarından eş zamanlı, saniyelik fiyat verisi çeker.
-*   **💱 Canlı Forex Motoru**: Çapraz kur hesaplamalarının kusursuz olması için canlı **USD/KRW** döviz kurlarını entegre eder.
-*   **🧠 AI Finans Analisti**: Fiyat makasını (**GPT-4o** kullanarak) sadece bir sayı olarak değil, işlem ücretleri ve piyasa koşullarını gözeterek gerçek bir ticaret fırsatı olarak analiz eder.
-*   **📧 Akıllı Raporlama**: Sadece analiz tamamlandığında size temiz, formatlanmış bir yönetici özeti (Executive Summary) e-postası gönderir.
+> **Autonomous cross-exchange crypto arbitrage intelligence engine.**  
+> Continuously monitors the Kimchi Premium (Binance vs. Upbit), integrates live USD/KRW forex pricing, models slippage & exchange fees, and dispatches GPT-4o-generated executive opportunity dossiers.
 
 ---
 
-## 🛠️ Nasıl Çalışır?
+## ✨ Highlights
 
-1.  **Tetikleyici (⏱️ Zamanlama)**: Sistem otomatik olarak her 30 dakikada bir çalışır (özelleştirilebilir).
-2.  **Veri Toplama (📡 API)**: 
-    *   Binance'ten `BTC/USDT` verisini çeker.
-    *   Upbit'ten `BTC/KRW` verisini çeker.
-    *   Canlı `USD/KRW` forex kurunu çeker.
-3.  **Veri Normalizasyonu (🔄 ETL)**: Farklı formatlardaki borsa verilerini AI'nın işleyebileceği ortak bir JSON yapısına dönüştürür.
-4.  **AI Analizi (🤖 GPT-4o)**:
-    *   Ham fiyat farkını (spread) hesaplar.
-    *   "Gerçek Premium"u bulmak için Forex kurunu uygular.
-    *   Tahmini işlem ücretlerini (Borsa + Ağ ücretleri) düşer.
-    *   "AL / SAT / BEKLE" sinyali üretir.
-5.  **Bildirim (📩 E-Posta)**: Analiz sonucunu içeren şık bir HTML raporu teslim eder.
+*   **⚡ Dual-Exchange Real-Time Monitoring:** Concurrently streams millisecond-level order book data from **Binance (Global)** and **Upbit (South Korea)**.
+*   **💱 Live Forex Valuation Engine:** Ingests institutional **USD/KRW** foreign exchange feeds to ensure exact cross-currency price normalization.
+*   **🧠 AI Quant Analyst (GPT-4o):** Moves beyond naive spread calculation. Models maker/taker fees, transfer costs, and capital control frictions to evaluate true net risk-adjusted yield.
+*   **📧 Executive Opportunity Briefings:** Delivers clean, formatted HTML decision dossiers directly to your inbox when actionable spread thresholds are breached.
 
 ---
 
-## 📊 Mantık ve Zeka
+## 🏗️ Architecture & Execution Pipeline
 
-Sistem sadece "Fark 500 Dolar" demez. Şunu sorar:
-> *"Binance komisyonu %0.1, Upbit komisyonu %0.05 ve transfer limitleri düşüldükten sonra bu 500 dolarlık fark hala karlı mı?"*
-
-AI Ajanının çıktısı şöyledir:
-
-> **Arbitraj Değerlendirmesi:**
-> Binance → Upbit USDT rotası **~64 USDT/BTC brüt kar** sunuyor, ancak karlı olması için toplam maliyetlerin %0.074'ün altında olması gerekiyor; bu çok dar bir marj.
-> **Tavsiye:** Büyük transferlerden kaçının; marjlar çok riskli. ≥%0.3 spread (fark) oluşana kadar bekleyin.
+```
+┌─────────────────────────────────────────────────────────────┐
+│                 CRON SCHEDULE (e.g. 5-30m)                  │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 PARALLEL DATA INGESTION                     │
+│   • Binance API (BTC/USDT)   • Upbit API (BTC/KRW)          │
+│   • Open Exchange Rates / Live USD/KRW Forex                │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 ETL & SPREAD NORMALIZATION                  │
+│       Standardizes exchange schemas into unified JSON       │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  GPT-4o QUANT REASONING                     │
+│   • Gross vs. Net spread deduction                          │
+│   • Tiered fee subtraction (Maker 0.1% / Taker 0.05% / Gas) │
+│   • Signal Generation: [EXECUTE ARBITRAGE / HOLD / AVOID]   │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│              EXECUTIVE HTML DOSSIER VIA EMAIL               │
+└─────────────────────────────────────────────────────────────┘
+```
 
 ---
 
-## ⚙️ Kurulum Rehberi
+## 📊 Quantitative Reasoning Model
 
-1.  **İçe Aktar**: `XCodeWraith_Crypto_Arbitrage.json` dosyasını n8n panelinize import edin.
-2.  **Kimlik Bilgilerini Girin**:
-    *   **OpenAI**: API Anahtarınızı ilgili node'a ekleyin.
-    *   **Gmail**: Raporları gönderebilmek için Google hesabınızı bağlayın.
-3.  **Özelleştir**:
-    *   "Send a Message" düğmesindeki `To:` (Kime) kısmına kendi e-posta adresinizi yazın.
-    *   Daha sık güncelleme isterseniz "Schedule Trigger" süresini 30 dakika yerine 5 dakikaya düşürebilirsiniz.
+Traditional bots simply report: *"Spread is $500."*  
+**AI Arbitrage Hunter** evaluates the complete friction vector:
+> *"Accounting for Binance 0.10% taker fee, Upbit 0.05% trading fee, cross-chain withdrawal gas, and KRW capital repatriation friction, does the gross spread exceed the minimum hurdle rate?"*
+
+### Sample Agent Output
+```
+Executive Arbitrage Assessment:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Route: Binance (Spot) ➔ Upbit (Spot)
+• Gross Spread: +$64.20 per BTC (+0.071%)
+• Total Friction (Exchange Fees + Network Gas): ~0.082%
+• Net Opportunity: -0.011% (NEGATIVE CARRY)
+
+Recommendation: HOLD. 
+Do not deploy capital. Current gross premium fails to clear exchange 
+and gas hurdles. Await spread expansion above ≥0.35% before initiating transfer.
+```
 
 ---
 
-## ⚠️ Yasal Uyarı
+## ⚙️ Setup & Deployment
 
-*Bu araç sadece bilgilendirme amaçlıdır. Arbitraj ticareti, transfer gecikmeleri, fiyat kaymaları (slippage) ve yasal kısıtlamalar (örneğin Kore sermaye kontrolleri) dahil olmak üzere önemli riskler içerir.*
+### 1. Import Workflow
+1. Open your n8n workspace.
+2. Navigate to **Workflows** → **Import from File**.
+3. Select `XCodeWraith_Crypto_Arbitrage.json`.
+
+### 2. Configure Credentials
+*   **OpenAI API:** Attach your API key (`gpt-4o` enabled).
+*   **Gmail / SMTP:** Authenticate your email credentials to receive automated opportunity reports.
+
+### 3. Customize Trigger Intervals
+*   Adjust the **Schedule Trigger** node from 30 minutes to 5 minutes for rapid alpha discovery.
+*   Specify your target email recipient in the `Send a Message` node.
+
+---
+
+## 👨‍💻 Author
+
+**xCodeWraith**  
+GitHub: [@xCodeWraith](https://github.com/xCodeWraith)  
+X (Twitter): [@DEV](https://x.com/xCodeWraith)
+
+---
+
+## ⚠️ Disclaimer
+
+*This software is intended strictly for research and educational purposes. Cross-border arbitrage involves substantial execution risks, slippage, withdrawal delays, and jurisdiction-specific regulatory capital constraints (such as the South Korean Foreign Exchange Transactions Act). The author assumes no liability for capital losses incurred.*
